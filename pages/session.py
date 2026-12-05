@@ -332,6 +332,11 @@ if ll_cont:
         for lc_player in la_league_data["PLAYERS"].keys():
             la_sorted_players_points[lc_player] = get_points(la_league_data, lc_player, lc_session_id)
 
+            for lc_round in la_league_data["SESSIONS"][lc_session_id].keys():
+                for lc_pod in la_league_data["SESSIONS"][lc_session_id][lc_round].keys():
+                    if lc_player in la_league_data["SESSIONS"][lc_session_id][lc_round][lc_pod]:
+                        la_sorted_players_points[lc_player] += .1
+
         la_sorted_players_points = dict(sorted(la_sorted_players_points.items(), key=lambda item: (-item[1], item[0])))
 
         lo_ic1, lo_ic2, lo_ic3, lo_ic4 = st.columns([2, 1, 1, 2])
@@ -362,7 +367,7 @@ if ll_cont:
                 else:
                     st.write(lc_player)
 
-            lo_ic2.write(str(la_sorted_players_points[lc_player]))
+            lo_ic2.write(str(int(la_sorted_players_points[lc_player])))
 
             ln_rares = 0
             if lc_session_id in la_league_data["PLAYERS"][lc_player]["SESSIONS"] and "RARES" in la_league_data["PLAYERS"][lc_player]["SESSIONS"][lc_session_id]:
