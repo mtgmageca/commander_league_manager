@@ -132,6 +132,7 @@ def apply_rares(pa_league_data, pc_session_id, pc_data_file):
 
     la_sorted_players = dict(sorted(la_sorted_players.items(), key=lambda item: item[1], reverse=True))
     ln_bucket_size = int(len(la_sorted_players)/3)
+    print("Bucket Size: " + str(ln_bucket_size))
 
     ln_player_count = 0
     ln_point_cutoff1 = 0
@@ -144,9 +145,9 @@ def apply_rares(pa_league_data, pc_session_id, pc_data_file):
             ln_point_cutoff2 = la_sorted_players[lc_player]
 
     for lc_player in la_sorted_players.keys():
-        if la_sorted_players[lc_player] > ln_point_cutoff1:
+        if la_sorted_players[lc_player] >= ln_point_cutoff1:
             pa_league_data["PLAYERS"][lc_player]["SESSIONS"][pc_session_id]["RARES"] = pa_league_data["MIN_RARES"]
-        elif la_sorted_players[lc_player] > ln_point_cutoff2:
+        elif la_sorted_players[lc_player] >= ln_point_cutoff2:
             pa_league_data["PLAYERS"][lc_player]["SESSIONS"][pc_session_id]["RARES"] = pa_league_data["MID_RARES"]
         else:
             pa_league_data["PLAYERS"][lc_player]["SESSIONS"][pc_session_id]["RARES"] = pa_league_data["MAX_RARES"]
